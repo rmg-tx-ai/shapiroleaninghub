@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shapiro's GenAI Learning Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        primary: {
+                            DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(var(--accent))",
+                            foreground: "hsl(var(--accent-foreground))",
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --background: 0 0% 100%;
+            --foreground: 222.2 84% 4.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 222.2 84% 4.9%;
+            --popover: 0 0% 100%;
+            --popover-foreground: 222.2 84% 4.9%;
+            --primary: 221.2 83.2% 53.3%; /* Blue accent */
+            --primary-foreground: 210 40% 98%;
+            --secondary: 210 40% 96.1%;
+            --secondary-foreground: 222.2 47.4% 11.2%;
+            --muted: 210 40% 96.1%;
+            --muted-foreground: 215.4 16.3% 46.9%;
+            --accent: 210 40% 96.1%;
+            --accent-foreground: 222.2 47.4% 11.2%;
+            --destructive: 0 84.2% 60.2%;
+            --destructive-foreground: 210 40% 98%;
+            --border: 214.3 31.8% 91.4%;
+            --input: 214.3 31.8% 91.4%;
+            --ring: 221.2 83.2% 53.3%;
+            --radius: 0.75rem;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .shad-card {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+        }
+
+        .shad-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .shad-badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 9999px;
+            border: 1px solid transparent;
+            padding: 0.125rem 0.625rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+    </style>
+</head>
+<body x-data="appData()">
+
+    <nav class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-slate-900 text-white p-1.5 rounded-lg">
+                    <i class="ph ph-brain text-xl"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight">Shapiro's Hub</span>
+            </div>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#resources" class="hover:text-slate-900 transition-colors">Resources</a>
+                <a href="#tips" class="hover:text-slate-900 transition-colors">Usage Tips</a>
+                <a href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank" class="text-slate-900 hover:text-blue-600 transition-colors">
+                    <i class="ph ph-github-logo text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-20 pb-32 overflow-hidden">
+        <div class="absolute inset-0 -z-10 h-full w-full bg-white [background:radial-gradient(125%_125%_at_50%_10%,#fff_40%,#63e_100%)] opacity-20"></div>
+        <div class="container mx-auto px-4 text-center">
+            <div class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-600 mb-6 shadow-sm">
+                <span class="flex h-2 w-2 rounded-full bg-green-500 mr-2"></span>
+                Updated for 2025
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6 max-w-4xl mx-auto">
+                Leverage the Power of <br class="hidden md:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-violet-600">Generative AI</span> at Work
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Unlock top-tier productivity with these 10 free, high-quality learning resources. From prompt engineering to model deployment, curated for job-relevant skills.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#resources" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-8 py-3 text-sm font-medium text-white shadow hover:bg-slate-800 transition-colors">
+                    Start Learning
+                    <i class="ph ph-arrow-right ml-2"></i>
+                </a>
+                <a href="#tips" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-8 py-3 text-sm font-medium text-slate-900 shadow-sm hover:bg-slate-50 transition-colors">
+                    Read Usage Tips
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main id="resources" class="container mx-auto px-4 pb-24">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900">Top 10 Resources</h2>
+                <p class="text-slate-500 text-sm mt-1">Curated based on quality, cost (free), and job relevance.</p>
+            </div>
+            
+            <div class="flex gap-3 w-full md:w-auto">
+                <div class="relative w-full md:w-64">
+                    <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input 
+                        type="text" 
+                        x-model="search"
+                        placeholder="Search resources..." 
+                        class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 bg-white"
+                    >
+                </div>
+                <select x-model="selectedPlatform" class="px-4 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 bg-white cursor-pointer">
+                    <option value="All">All Platforms</option>
+                    <template x-for="platform in uniquePlatforms" :key="platform">
+                        <option :value="platform" x-text="platform"></option>
+                    </template>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <template x-for="item in filteredResources" :key="item.rank">
+                <div class="shad-card flex flex-col h-full group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-1 rounded-bl-lg border-l border-b border-slate-100">
+                        #<span x-text="item.rank"></span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="p-2 rounded-md bg-slate-50 border border-slate-100 text-blue-600">
+                                <i :class="item.icon" class="text-2xl"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="font-semibold text-lg text-slate-900 mb-1 group-hover:text-blue-600 transition-colors" x-text="item.resource"></h3>
+                        <p class="text-sm text-slate-500 font-medium mb-3 flex items-center gap-1">
+                            <span x-text="item.platform"></span>
+                        </p>
+                        
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1" x-text="item.description"></p>
+
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 mt-auto">
+                            <div class="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                                <i class="ph ph-clock"></i>
+                                <span x-text="item.duration"></span>
+                            </div>
+                            <a :href="item.link" target="_blank" class="text-xs font-semibold bg-slate-900 text-white px-3 py-1.5 rounded-md hover:bg-slate-800 transition-colors flex items-center gap-1">
+                                Open
+                                <i class="ph ph-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div x-show="filteredResources.length === 0" class="text-center py-20">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4">
+                <i class="ph ph-magnifying-glass text-2xl text-slate-400"></i>
+            </div>
+            <h3 class="text-lg font-medium text-slate-900">No resources found</h3>
+            <p class="text-slate-500 mt-1">Try adjusting your search or filters.</p>
+            <button @click="search = ''; selectedPlatform = 'All'" class="mt-4 text-sm font-medium text-blue-600 hover:underline">Clear filters</button>
+        </div>
+
+    </main>
+
+    <section id="tips" class="bg-slate-50 border-y border-slate-200 py-16">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="ph ph-lightbulb text-3xl text-yellow-500 fill-current"></i>
+                    <h2 class="text-2xl font-bold text-slate-900">How to Succeed</h2>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">1</div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900">Start Small for Quick Wins</h4>
+                            <p class="text-slate-600 text-sm mt-1">Begin with shorter intros like <strong>Google AI Essentials</strong> or <strong>Microsoft's Learn</strong> modules. These give you immediate context without overwhelming you.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">2</div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900">Get Hands-On</h4>
+                            <p class="text-slate-600 text-sm mt-1">Move to <strong>Hugging Face</strong> or <strong>Kaggle</strong> to touch the code. Theory is great, but building models or prompts is where the real learning happens.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">3</div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900">Collect Credentials</h4>
+                            <p class="text-slate-600 text-sm mt-1">Many of these courses (Coursera, Google Cloud) offer certificates or badges. Add these to your LinkedIn/Resume to signal your new capabilities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm mb-4">
+                &copy; 2025 Shapiro's GenAI Learning Hub. All rights reserved.
+            </p>
+            <div class="flex justify-center gap-4 text-slate-400">
+                <i class="ph ph-twitter-logo text-xl hover:text-slate-600 cursor-pointer"></i>
+                <i class="ph ph-linkedin-logo text-xl hover:text-slate-600 cursor-pointer"></i>
+                <i class="ph ph-github-logo text-xl hover:text-slate-600 cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function appData() {
+            return {
+                search: '',
+                selectedPlatform: 'All',
+                resources: [
+                    {
+                        rank: 1,
+                        resource: "Generative AI for Everyone",
+                        platform: "Coursera (DeepLearning.AI)",
+                        description: "Andrew Ng's beginner course on GenAI applications, opportunities, and societal impacts.",
+                        duration: "6 hours",
+                        link: "https://www.coursera.org/learn/generative-ai-for-everyone",
+                        icon: "ph-student"
+                    },
+                    {
+                        rank: 2,
+                        resource: "Google AI Essentials",
+                        platform: "Coursera/Google",
+                        description: "Hands-on intro to GenAI fundamentals, prompt writing, and workflow integration for daily tasks.",
+                        duration: "10 hours",
+                        link: "https://grow.google/ai-essentials/",
+                        icon: "ph-google-logo"
+                    },
+                    {
+                        rank: 3,
+                        resource: "Introduction to Generative AI",
+                        platform: "Google Cloud Skills Boost",
+                        description: "Short course on LLMs, prompts, and Google tools like Gemini for practical AI use.",
+                        duration: "1 hour",
+                        link: "https://www.cloudskillsboost.google/course_templates/536",
+                        icon: "ph-cloud"
+                    },
+                    {
+                        rank: 4,
+                        resource: "Hugging Face NLP Course",
+                        platform: "Hugging Face",
+                        description: "Free, open-source tutorials on transformers, models, and NLP apps for deployment.",
+                        duration: "Self-paced",
+                        link: "https://huggingface.co/learn/nlp-course",
+                        icon: "ph-smiley"
+                    },
+                    {
+                        rank: 5,
+                        resource: "Prompt Engineering Guide",
+                        platform: "LearnPrompting.org",
+                        description: "Open-source course with examples from basic to advanced prompting techniques.",
+                        duration: "Self-paced",
+                        link: "https://learnprompting.org/",
+                        icon: "ph-terminal-window"
+                    },
+                    {
+                        rank: 6,
+                        resource: "Generative AI for Beginners",
+                        platform: "Microsoft Learn",
+                        description: "18-lesson series on building GenAI apps with code samples and GitHub repo.",
+                        duration: "12 lessons",
+                        link: "https://microsoft.github.io/generative-ai-for-beginners/",
+                        icon: "ph-microsoft-logo"
+                    },
+                    {
+                        rank: 7,
+                        resource: "ChatGPT Prompt Engineering",
+                        platform: "DeepLearning.AI",
+                        description: "Free techniques for effective prompting with OpenAI APIs, ideal for developers.",
+                        duration: "1-2 hours",
+                        link: "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
+                        icon: "ph-code"
+                    },
+                    {
+                        rank: 8,
+                        resource: "Elements of AI",
+                        platform: "Univ. of Helsinki",
+                        description: "Broad free intro to AI concepts including GenAI, no coding required.",
+                        duration: "30 hours",
+                        link: "https://www.elementsofai.com/",
+                        icon: "ph-book-open"
+                    },
+                    {
+                        rank: 9,
+                        resource: "Practical Deep Learning",
+                        platform: "fast.ai",
+                        description: "Hands-on course for building GenAI models quickly, top-down approach.",
+                        duration: "Self-paced",
+                        link: "https://course.fast.ai/",
+                        icon: "ph-rocket"
+                    },
+                    {
+                        rank: 10,
+                        resource: "Kaggle Learn Intro to AI",
+                        platform: "Kaggle",
+                        description: "Interactive notebooks for ML/GenAI basics with real datasets and competitions.",
+                        duration: "Self-paced",
+                        link: "https://www.kaggle.com/learn/intro-to-ai",
+                        icon: "ph-chart-bar"
+                    }
+                ],
+                get uniquePlatforms() {
+                    // Simple logic to get unique platform names for the dropdown
+                    return [...new Set(this.resources.map(item => item.platform))];
+                },
+                get filteredResources() {
+                    return this.resources.filter(item => {
+                        const matchesSearch = item.resource.toLowerCase().includes(this.search.toLowerCase()) || 
+                                            item.description.toLowerCase().includes(this.search.toLowerCase());
+                        const matchesPlatform = this.selectedPlatform === 'All' || item.platform === this.selectedPlatform;
+                        return matchesSearch && matchesPlatform;
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
